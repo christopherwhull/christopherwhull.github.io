@@ -1,0 +1,40 @@
+{
+  "_about": "Machine-readable description of this site and the working rules that apply to every networking project it links to. Keep in sync with the suite.",
+  "name": "christopherwhull.github.io",
+  "title": "Networking projects documentation site",
+  "description": "GitHub Pages user site. index.html is the table of contents for the networking projects' documentation.",
+  "author": "Christopher Hull",
+  "repository": "https://github.com/christopherwhull/christopherwhull.github.io",
+  "documentation": "https://christopherwhull.github.io/",
+  "rules": {
+    "documentation": [
+      {
+        "id": "update-docs-every-change",
+        "rule": "Every code change also updates README.md, docs/*.html (GitHub Pages) and project.json in the same change, then commits.",
+        "notes": "Match each file's existing line endings (some use CRLF). Commit, but push only when asked."
+      }
+    ],
+    "privacy": [
+      {
+        "id": "redact-client-names",
+        "rule": "Never put client or organization names in commits, repo files, published pages or web searches.",
+        "notes": "Use generic placeholders such as \"THE ORG\" or \"Client\"."
+      },
+      {
+        "id": "scrub-network-details",
+        "rule": "Never put real IP addresses, hostnames, serial numbers, device configs or SNMP communities in docs, examples, test data or commit messages.",
+        "notes": "Use RFC 5737 addresses (192.0.2.x, 198.51.100.x, 203.0.113.x), example.com hostnames and dummy serials."
+      },
+      {
+        "id": "no-secrets-in-git",
+        "rule": "Never commit, push or publish credentials, keys, tokens or credential files.",
+        "notes": "Stage files by name, review the staged list and diff before each commit, and flag stray credential files."
+      },
+      {
+        "id": "email-identity",
+        "rule": "The only email address used anywhere (git author, docs, project.json, published pages) is the personal christopherwhull@... address, never a work address.",
+        "notes": "Check git config user.email before committing."
+      }
+    ]
+  }
+}
