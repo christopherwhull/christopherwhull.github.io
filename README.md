@@ -1,7 +1,8 @@
 # christopherwhull.github.io
 
 GitHub Pages user site. `index.html` is the table of contents for the
-networking projects' documentation. Each project publishes its own pages at
+networking projects' documentation, plus an "Other projects" table for the
+rest of the public repos. Each project publishes its own pages at
 `https://christopherwhull.github.io/<project>/`.
 
 `project.json` describes this site and the working rules for every project it
