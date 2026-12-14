@@ -1,8 +1,8 @@
 {
   "_about": "Machine-readable description of this site and the working rules that apply to every networking project it links to. Keep in sync with the suite.",
   "name": "christopherwhull.github.io",
-  "version": "1.0.0",
-  "updated": "2026-12-14 22:16 UTC",
+  "version": "1.1.0",
+  "updated": "2026-12-14 22:23 UTC",
   "title": "Networking projects documentation site",
   "description": "GitHub Pages user site. index.html is the table of contents for the networking projects' documentation.",
   "author": "Christopher Hull",
