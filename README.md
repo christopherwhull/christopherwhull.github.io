@@ -21,6 +21,12 @@ python tools\update_index.py --write   # save index.html
 
 Review `git diff`, then commit and push to publish.
 
+`tools/publish_index.ps1` does all of this in one step and is meant for a daily
+scheduled task. It publishes nothing if the repo has other changes, is out of
+step with GitHub, or the page contains a local user path or a link to a private
+repo. Use `-DryRun` to test it. Results go to
+`%LOCALAPPDATA%\site-index-update\update.log`.
+
 ## Rules
 
 `project.json` describes this site and the working rules for every project it

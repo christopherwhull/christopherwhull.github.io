@@ -1,10 +1,10 @@
 {
   "_about": "Machine-readable description of this site and the working rules that apply to every networking project it links to. Keep in sync with the suite.",
   "name": "christopherwhull.github.io",
-  "version": "1.2.0",
-  "updated": "2026-12-30 15:57 UTC",
+  "version": "1.3.0",
+  "updated": "2026-12-30 17:39 UTC",
   "title": "Networking projects documentation site",
-  "description": "GitHub Pages user site. index.html is the table of contents for the networking projects' documentation. tools/update_index.py refreshes it from the local Projects folder and GitHub.",
+  "description": "GitHub Pages user site. index.html is the table of contents for the networking projects' documentation. tools/update_index.py refreshes it from the local Projects folder and GitHub, and tools/publish_index.ps1 publishes the result daily.",
   "author": "Christopher Hull",
   "repository": "https://github.com/christopherwhull/christopherwhull.github.io",
   "documentation": "https://christopherwhull.github.io/",
