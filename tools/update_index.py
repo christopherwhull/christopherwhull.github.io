@@ -99,6 +99,9 @@ def main():
     raw = index.read_bytes().decode("utf-8")
     page = raw.replace("\r\n", "\n")
     split = page.index("<h2>Other projects</h2>")
+    # Only the two project tables are refreshed; any later section is kept as is.
+    end = page.find("<h2", split + 1)
+    end = len(page) if end < 0 else end
     seen, changed = set(), []
 
     def refresh(m, code_only):
@@ -117,7 +120,7 @@ def main():
     def count(name):
         return sum(name.lower() in e for e in entries)
 
-    parts = [ROW.sub(lambda m: refresh(m, True), page[:split]), ROW.sub(lambda m: refresh(m, False), page[split:])]
+    parts = [ROW.sub(lambda m: refresh(m, True), page[:split]), ROW.sub(lambda m: refresh(m, False), page[split:end])]
     added = []
     for name, repo in sorted(repos.items()):
         if name in seen or name == SITE.name or name == f"{OWNER}.github.io":
@@ -130,7 +133,7 @@ def main():
         parts[i] = re.sub(r"\s*</tbody>", lambda _: "\n" + row + "\n  </tbody>", parts[i], count=1)
         added.append(name)
 
-    out = "".join(parts)
+    out = "".join(parts) + page[end:]
     print("Changed:", ", ".join(changed) or "none")
     print("Added:", ", ".join(added) or "none")
     if args.write and out != page:
